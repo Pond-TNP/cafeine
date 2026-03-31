@@ -1,65 +1,86 @@
-import Image from "next/image";
+// app/page.tsx
 
-export default function Home() {
+import './chat-page.css';
+import Image from 'next/image';
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+    <div style={{ display: 'flex', minHeight: '100vh', width: '100vw', margin: 0, padding: 0 }}>
+        <div className="sidebar">
+            <div className="header">
+                <div className="logo"></div>
+                <div className="project-name">Carefeine</div>
+            </div>
+
+            <div className="search-bar">
+                <input type="text" placeholder="Search" />
+            </div>
+
+            <div className="chat-section">
+                <h3>Chat</h3>
+                <div className="chat-list">
+                    <div className="chat-date-group">
+                        <h4>Today</h4>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                        <div className="chat-item">XXXXXXXXXXXXXX</div>
+                    </div>
+                    <div className="chat-date-group">
+                        <h4>Yesterday</h4>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                        <div className="chat-item">XXXXXXXX</div>
+                    </div>
+                    <div className="chat-date-group">
+                        <h4>Previousday</h4>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                    </div>
+                     <div className="chat-date-group">
+                        <h4>Older</h4>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                        <div className="chat-item">XXXXXXXXXXXXXX</div>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                        <div className="chat-item">XXXXXXXX</div>
+                    </div>
+                    <div className="chat-date-group">
+                        <h4>Before That</h4>
+                        <div className="chat-item">XXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="profile-section">
+                <div className="profile-pic"></div>
+                <div className="profile-name">FName LName</div>
+            </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="main-content">
+            <div className="chat-messages">
+                <div className="message-bubble received">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+                <div className="message-bubble sent">
+                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </div>
+                <div className="message-bubble received">
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                </div>
+                 <div className="message-bubble sent">
+                    Nisi ut aliquip ex ea commodo consequat.
+                </div>
+                 <div className="message-bubble received">
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.
+                </div>
+                 <div className="message-bubble sent">
+                    Dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </div>
+            </div>
+            <div className="message-input-container">
+                <input type="text" className="message-input" placeholder="Send a Message" />
+            </div>
         </div>
-      </main>
     </div>
   );
 }

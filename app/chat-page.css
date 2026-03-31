@@ -1,0 +1,225 @@
+
+:root {
+    --sidebar-bg-color: #6C4B33; /* Brownish */
+    --main-bg-color: #F8F4ED;   /* Light creamy */
+    --search-bg-color: #8C6A5A;  /* Darker brown for search */
+    --profile-circle-color: #A3806F; /* A bit lighter brown for profile */
+    --chat-bubble-bg-color: #DDD4C6; /* Light beige for chat bubbles */
+    --input-field-bg-color: #CFC5B8; /* Muted beige for input field */
+    --text-color: #FFFFFF; /* White for main text in sidebar */
+    --search-text-color: #FFFFFF; /* White for search placeholder */
+    --chat-list-text-color: #E2DBD6; /* Lighter white for chat list items */
+    --darker-text-color: #4C3224; /* Darker text for chat section headers */
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Assistant', sans-serif; /* คุณควรจะ import font ผ่าน Next/font ใน layout.tsx */
+    height: 100%; /* ทำให้ body มีความสูงเต็มหน้าจอ */
+    overflow: hidden; /* ป้องกัน scrollbar นอกเหนือจากที่ต้องการ */
+    background-color: var(--main-bg-color); /* Fallback */
+}
+
+.body-container { /* ถ้าคุณสร้าง div ข้างนอกสุดใน page.tsx */
+    display: flex;
+    height: 100vh; /* ใช้ vh หน่วย */
+    width: 100vw; /* ใช้ vw หน่วย */
+    overflow: hidden;
+    background-color: var(--main-bg-color);
+}
+
+.sidebar {
+    width: 300px;
+    background-color: var(--sidebar-bg-color);
+    color: var(--text-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    position: relative; /* For profile positioning */
+}
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.logo {
+    width: 40px;
+    height: 40px;
+    margin-right: 15px;
+    /* ---------- ส่วนที่เปลี่ยนไป: เปลี่ยน background-image เป็น URL ของรูปภาพของคุณ ---------- */
+    background-image: url('/01.svg'); /* เพิ่ม "/" นำหน้า */
+    /* ------------------------------------------------------------------------------------- */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.project-name {
+    font-size: 24px;
+    font-weight: 600;
+}
+.search-bar {
+    margin-bottom: 30px;
+}
+.search-bar input {
+    width: calc(100% - 40px); /* Adjust padding */
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--search-bg-color);
+    color: var(--search-text-color);
+    font-size: 16px;
+    outline: none;
+}
+.search-bar input::placeholder {
+    color: var(--search-text-color);
+    opacity: 0.8;
+}
+.chat-section h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--text-color);
+    font-weight: 700;
+}
+.chat-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    scrollbar-width: none; /* For Firefox */
+    -ms-overflow-style: none; /* For IE and Edge */
+}
+.chat-list::-webkit-scrollbar {
+    display: none; /* For Chrome, Safari, and Opera */
+}
+.chat-date-group {
+    margin-bottom: 20px;
+}
+.chat-date-group h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--chat-list-text-color);
+}
+.chat-item {
+    padding: 8px 0;
+    font-size: 15px;
+    color: var(--chat-list-text-color);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.chat-item:hover {
+    color: var(--text-color);
+}
+.profile-section {
+    display: flex;
+    align-items: center;
+    margin-top: auto; /* Push to the bottom */
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--profile-circle-color);
+    margin-right: 15px;
+}
+.profile-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+.main-content {
+    flex-grow: 1;
+    background-color: var(--main-bg-color);
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    position: relative;
+    /* overflow: hidden; */ /* อาจต้องเปิดใช้งานหากเกิดปัญหา scrollbar ในส่วนนี้ */
+}
+.chat-messages {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column; /* Ensure messages stack vertically */
+    justify-content: flex-end; /* Push messages to the bottom */
+    padding-bottom: 20px; /* Space for the input */
+    overflow-y: auto; /* Enable scrolling for messages */
+    scrollbar-width: none; /* For Firefox */
+    -ms-overflow-style: none; /* For IE and Edge */
+}
+.chat-messages::-webkit-scrollbar {
+    display: none; /* For Chrome, Safari, and Opera */
+}
+.message-bubble {
+    max-width: 60%;
+    padding: 15px 20px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--chat-bubble-bg-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    color: var(--darker-text-color);
+}
+.message-bubble.sent {
+    align-self: flex-end; /* Aligns to right */
+    border-bottom-right-radius: 5px; /* Adjust corner for sender */
+}
+.message-bubble.received {
+    align-self: flex-start; /* Aligns to left */
+    border-bottom-left-radius: 5px; /* Adjust corner for receiver */
+}
+.message-input-container {
+    padding-top: 20px;
+    /* Ensure it stays at the bottom */
+    margin-top: auto;
+}
+.message-input {
+    width: 100%;
+    padding: 18px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--input-field-bg-color);
+    font-size: 18px;
+    color: var(--darker-text-color);
+    outline: none;
+}
+.message-input::placeholder {
+    color: #928374; /* A slightly darker, muted beige */
+    opacity: 0.8;
+}
+/* Responsive adjustments (optional, but good practice) */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 250px;
+    }
+    .sidebar .project-name {
+        font-size: 20px;
+    }
+    .search-bar input {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    .chat-section h3 {
+        font-size: 18px;
+    }
+    .chat-item {
+        font-size: 14px;
+    }
+    .profile-pic {
+        width: 40px;
+        height: 40px;
+    }
+    .profile-name {
+        font-size: 16px;
+    }
+    .message-bubble {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+    .message-input {
+        padding: 15px 20px;
+        font-size: 16px;
+    }
+}
